@@ -648,7 +648,7 @@ export const Config = z.object({
   //   score < 30 → archived + tagged low_quality (still explicitly searchable)
   // Meta-memory markers, near-duplicates and repetitive filler lose points.
   // --- Supermemory 云端双向同步（本 fork 新增；默认关 = 与上游逐字节一致）---
-  // 把本地记忆库与 Supermemory 云端命名空间（默认 tony_global）双向同步。整条
+  // 把本地记忆库与 Supermemory 云端命名空间（默认 default）双向同步。整条
   // 同步跑在本插件进程内（定时器 + 写钩子），不起独立守护进程、不弹窗、不阻塞
   // 启动；每次网络/解析失败只 warn，绝不反噬记忆主流程。
   //   - 凭据：复用 Antigravity 的 Supermemory OAuth（credentialsFile 指向其
