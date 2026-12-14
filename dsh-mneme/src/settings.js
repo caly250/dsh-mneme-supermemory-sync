@@ -140,7 +140,10 @@ const FEATURE_FLAG_BOOLEANS = [
   // 落盘（distill_records）并给记忆挂窗口链接（memory_provenance）；默认关。
   // 点号键平铺存、合并时展开回 distillRecords 对象（同 llmAudit.enabled）。
   // retentionDays 是 int，走下面的 INT_RANGES 表，不进开关白名单。
-  "distillRecords.enabled"
+  "distillRecords.enabled",
+  // 本 fork 新增：Supermemory 云端双向同步总闸。默认关 = 与上游逐字节一致。
+  // 点号键平铺存、合并时展开回 supermemorySync 对象（同 llmAudit.enabled）。
+  "supermemorySync.enabled"
 ];
 // 整数开关的闭区间，与 config.js 里 z.natural().min().max() 对齐。
 const FEATURE_FLAG_INT_RANGES = {

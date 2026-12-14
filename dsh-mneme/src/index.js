@@ -16,6 +16,7 @@ import { createContinuityRescue } from "./continuity.js";
 import { createSummarizer } from "./summarize.js";
 import { createDreamScheduler } from "./dream.js";
 import { createSleepScheduler, runSleep } from "./dream/sleep.js";
+import { createSupermemorySync } from "./supermemory-sync.js";
 import { createApi } from "./api.js";
 import { createStandaloneApi } from "./api-standalone.js";
 // #275 存储生命周期第一批：无损回收（手动入口，不挂启动路径）。
@@ -427,6 +428,22 @@ export const apply = (ctx, config) => {
     service.setSleepHook(() => sleep.noteWrite());
   }
 
+  // Supermemory 云端双向同步（本 fork 新增，opt-in 默认关）。同步器活在插件进程内：
+  // 宿主启动即按 interval 轮询、宿主卸载即 stop；不起独立进程、不写启动项、不弹窗。
+  // 写钩子复用 setSleepHook 那套「写入即触发」的机制——只是我们做去抖后再跑一轮，
+  // 让本地刚存的记忆尽快上云。所有失败在模块内 warn，绝不反噬记忆主流程。
+  let smSync = null;
+  if (cfg.supermemorySync?.enabled === true) {
+    smSync = createSupermemorySync({ service, config: cfg, logger: ctx.logger, memoryDir });
+    // 写钩子链：service 只保留一个 sleepHook，这里链式包一层，同时驱动 sleep 与同步，
+    // 不覆盖已有 sleep 行为（sleep 为 null 时只驱动同步）。
+    service.setSleepHook(() => {
+      if (sleep) sleep.noteWrite();
+      smSync.scheduleWrite();
+    });
+    smSync.start();
+  }
+
   // Entity gene extraction (v0.3.0): wire the extractor into the service as a
   // hook so saveWithDedupe can fire-and-forget an extraction pass on fresh
   // writes. The service never sees ctx.llm — index.js adapts it here into the
@@ -545,6 +562,7 @@ export const apply = (ctx, config) => {
       if (typeof dispose === "function") dispose();
     }
     commands?.dispose();
+    if (smSync) smSync.stop();
     if (dream) await dream.dispose();
     if (sleep) sleep.dispose();
     store.close();

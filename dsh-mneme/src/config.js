@@ -647,6 +647,29 @@ export const Config = z.object({
   //       injection sort re-ranks by importance * quality_score/100 (degraded)
   //   score < 30 → archived + tagged low_quality (still explicitly searchable)
   // Meta-memory markers, near-duplicates and repetitive filler lose points.
+  // --- Supermemory 云端双向同步（本 fork 新增；默认关 = 与上游逐字节一致）---
+  // 把本地记忆库与 Supermemory 云端命名空间（默认 tony_global）双向同步。整条
+  // 同步跑在本插件进程内（定时器 + 写钩子），不起独立守护进程、不弹窗、不阻塞
+  // 启动；每次网络/解析失败只 warn，绝不反噬记忆主流程。
+  //   - 凭据：复用 Antigravity 的 Supermemory OAuth（credentialsFile 指向其
+  //     credentials.json），走其自带的刷新逻辑；不落 API key 到本插件配置里。
+  //   - 方向：本地→云端以 `mneme_<id>` 幂等 upsert；云端→本地只收「外部来源」
+  //     （sm_source 不是本桥标记的），防止回声回环。
+  supermemorySync: z.object({
+    enabled: z.boolean().default(false),
+    namespace: z.string().default("tony_global"),
+    apiBaseUrl: z.string().default("https://api.supermemory.ai"),
+    // Antigravity 的 Supermemory 插件凭证文件（含 OAuth access/refresh token）。
+    credentialsFile: z.string().default("~/.supermemory-antigravity/credentials.json"),
+    // Antigravity 插件的 lib 目录（复用其 getAccessToken/getOAuthConfig 做刷新）。
+    pluginLibDir: z.string().default("~/.gemini/config/plugins/supermemory/scripts/lib"),
+    intervalMinutes: z.natural().min(1).max(1440).default(5),
+    // 是否在每次本地写入后触发一轮（去抖）。关闭则只按 intervalMinutes 定时。
+    syncOnWrite: z.boolean().default(true),
+    pushLocal: z.boolean().default(true),
+    pullCloud: z.boolean().default(true)
+  }).default({}),
+
   memoryQualityFilter: z.object({
     enabled: z.boolean().default(true),
     archiveThreshold: z.natural().min(1).max(100).default(30),
@@ -888,7 +911,11 @@ const LIGHT_MODE_OFF = [
   // #399：轻量档不开蒸馏原文留存——它是一份对话原文副本（磁盘 + 暴露面），
   // 与轻量档「小模型 / 小上下文 / 少留痕」的取向相反。默认关，这里只是
   // 轻量预设再确认一次；用户显式勾选仍然赢（合并顺序同 continuityRescueEnabled）。
-  "distillRecords.enabled"
+  "distillRecords.enabled",
+  // 轻量档不开 Supermemory 云端同步（本 fork 新增）：它带网络往返，与轻量档
+  // 「低资源 / 少打扰」取向相反。默认关，这里只是轻量预设再确认一次；用户显式
+  // 勾选仍然赢（合并顺序同上）。
+  "supermemorySync.enabled"
 ];
 
 /**
