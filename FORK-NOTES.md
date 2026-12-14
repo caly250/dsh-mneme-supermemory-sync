@@ -8,7 +8,7 @@ tag `v0.8.16`, adding one opt-in capability on top of upstream.
 
 ## What it adds
 An **in-process** bidirectional sync between the local dsh-mneme memory store and a
-Supermemory cloud namespace (default `tony_global`).
+Supermemory cloud namespace (configurable; schema default is `default`).
 
 - Runs **inside the plugin process** — no daemon, no startup shortcut, no console window.
   It starts with the host, stops with the host.
@@ -37,7 +37,7 @@ Supermemory cloud namespace (default `tony_global`).
   config:
     supermemorySync:
       enabled: true
-      namespace: tony_global
+      namespace: default
       intervalMinutes: 5
 ```
 

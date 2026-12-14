@@ -80,7 +80,7 @@ function docContent(m) {
  */
 export function createSupermemorySync({ service, config, logger, memoryDir }) {
   const cfg = config?.supermemorySync ?? {};
-  const namespace = cfg.namespace || "tony_global";
+  const namespace = cfg.namespace || "default";
   const apiBase = (cfg.apiBaseUrl || "https://api.supermemory.ai").replace(/\/+$/, "");
   const credentialsFile = expandHome(cfg.credentialsFile || "~/.supermemory-antigravity/credentials.json");
   const pluginLibDir = expandHome(cfg.pluginLibDir || "~/.gemini/config/plugins/supermemory/scripts/lib");

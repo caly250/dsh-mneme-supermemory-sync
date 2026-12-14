@@ -17,7 +17,7 @@ import { createSupermemorySync } from "../src/supermemory-sync.js";
 test("supermemorySync 默认关：升级不改变既有行为", () => {
   const cfg = Config({});
   assert.equal(cfg.supermemorySync.enabled, false, "enabled 默认 false");
-  assert.equal(cfg.supermemorySync.namespace, "tony_global");
+  assert.equal(cfg.supermemorySync.namespace, "default");
   assert.equal(cfg.supermemorySync.pushLocal, true);
   assert.equal(cfg.supermemorySync.pullCloud, true);
   assert.equal(cfg.supermemorySync.syncOnWrite, true);

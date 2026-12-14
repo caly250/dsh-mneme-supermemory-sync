@@ -657,7 +657,7 @@ export const Config = z.object({
   //     （sm_source 不是本桥标记的），防止回声回环。
   supermemorySync: z.object({
     enabled: z.boolean().default(false),
-    namespace: z.string().default("tony_global"),
+    namespace: z.string().default("default"),
     apiBaseUrl: z.string().default("https://api.supermemory.ai"),
     // Antigravity 的 Supermemory 插件凭证文件（含 OAuth access/refresh token）。
     credentialsFile: z.string().default("~/.supermemory-antigravity/credentials.json"),
