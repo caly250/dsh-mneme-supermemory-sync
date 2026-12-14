@@ -430,6 +430,7 @@ window.__ModuleLoader__.load({
         "memory.features.group.enhance": "检索与增强",
         "memory.features.group.dream": "巩固与睡眠",
         "memory.features.group.scope": "多会话隔离",
+        "memory.features.group.sync": "☁️ Supermemory 云端同步（fork）",
         "memory.features.group.advanced": "高级",
         "memory.features.advancedToggle": "高级（注入策略 · 反思 · 实验项）",
         "memory.features.restartHint": "重启 DSH 后生效",
@@ -472,6 +473,8 @@ window.__ModuleLoader__.load({
         "memory.features.heatEnabled.hint": "像遗忘曲线一样给记忆降温：越久没用到排得越靠后，不占注入名额",
         "memory.features.documentMemoryEnabled": "document 型记忆",
         "memory.features.documentMemoryEnabled.hint": "Agent 写的长文档只在记忆里放一张「摘要卡」：正文仍由 Agent 保管、按需读取，注入时只带摘要，不占上下文",
+        "memory.features.supermemorySync.enabled": "Supermemory 云端同步",
+        "memory.features.supermemorySync.enabled.hint": "把本地记忆库与 Supermemory 云端命名空间双向同步（复用 Antigravity 的登录凭证）。全程在插件进程内运行：不起独立进程、不弹窗、不写开机自启；默认关，开启后按间隔自动同步。",
         "memory.features.resilientModelDownload": "模型下载断点续传",
         "memory.features.resilientModelDownload.hint": "模型下载中断后从断点续传并自动重试；关闭则回到一次性下载",
         "memory.features.searchSemanticDedup": "语义去重",
@@ -973,6 +976,7 @@ window.__ModuleLoader__.load({
         "memory.features.group.enhance": "Search & enrichment",
         "memory.features.group.dream": "Consolidation & sleep",
         "memory.features.group.scope": "Multi-session isolation",
+        "memory.features.group.sync": "☁️ Supermemory cloud sync (fork)",
         "memory.features.group.advanced": "Advanced",
         "memory.features.advancedToggle": "Advanced (injection · reflection · experimental)",
         "memory.features.restartHint": "Takes effect after restarting DSH",
@@ -1015,6 +1019,8 @@ window.__ModuleLoader__.load({
         "memory.features.heatEnabled.hint": "Cool memories down like a forgetting curve: the longer unused, the lower they rank — they stop taking injection slots",
         "memory.features.documentMemoryEnabled": "Document memory",
         "memory.features.documentMemoryEnabled.hint": "Long agent-authored documents are stored as a \"summary card\" only: the full text stays agent-owned and is read on demand, so injection carries the summary without filling the context",
+        "memory.features.supermemorySync.enabled": "Supermemory cloud sync",
+        "memory.features.supermemorySync.enabled.hint": "Bidirectionally sync the local memory store with a Supermemory cloud namespace (reuses Antigravity's OAuth credential). Runs entirely inside the plugin process: no daemon, no popup, no startup shortcut; off by default, syncs on an interval when enabled.",
         "memory.features.resilientModelDownload": "Resumable model downloads",
         "memory.features.resilientModelDownload.hint": "Resume model downloads from where they stopped and retry automatically; off = one-shot downloads",
         "memory.features.searchSemanticDedup": "Semantic dedup",
@@ -2459,7 +2465,9 @@ window.__ModuleLoader__.load({
       { key: "group.enhance", items: ["entityExtractionEnabled", "codingRetrospect", "rerankEnabled", "resilientModelDownload", "searchSemanticDedup", "bm25SearchEnabled", "heatEnabled", "documentMemoryEnabled"] },
       { key: "group.dream", items: ["autoDream", "sleepModeEnabled"] },
       // v0.8.0 A4（issue #17）：作用域隔离组——标注总开关 + 严格硬过滤。
-      { key: "group.scope", items: ["scopeEnabled", "strictScope"] }
+      { key: "group.scope", items: ["scopeEnabled", "strictScope"] },
+      // 本 fork：Supermemory 云端双向同步组（opt-in，默认关）。
+      { key: "group.sync", items: ["supermemorySync.enabled"] }
     ];
     const FEATURE_ADVANCED_BOOLS = ["hybridInject", "selectiveInjectEnabled", "adaptiveThresholdEnabled", "reflectionUpdateEnabled", "reflectionFailureTracking", "conflictFreezeEnabled", "trustEpistemicWeighting"];
     // 字符串键（blur/Enter 提交，空串合法 = 跟随默认）：巩固模型与语义
